@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        id="cordova-plugin-device-crypto"
+        version="1.0.0">
+
+  <name>Device Crypto</name>
+  <description>Encrypts and decrypts text on the device with a key held in the Android Keystore / iOS Keychain. No network call, no key in the app code, no device PIN required.</description>
+  <license>MIT</license>
+
+  <js-module src="www/DeviceCrypto.js" name="DeviceCrypto">
+    <clobbers target="cordova.plugins.DeviceCrypto" />
+  </js-module>
+
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="DeviceCrypto">
+        <param name="android-package" value="com.devicecrypto.plugin.DeviceCrypto" />
+      </feature>
+    </config-file>
+    <source-file src="src/android/DeviceCrypto.java" target-dir="src/com/devicecrypto/plugin" />
+    <source-file src="src/android/AesGcmCore.java" target-dir="src/com/devicecrypto/plugin" />
+  </platform>
+
+  <platform name="ios">
+    <config-file target="config.xml" parent="/*">
+      <feature name="DeviceCrypto">
+        <param name="ios-package" value="DeviceCrypto" />
+      </feature>
+    </config-file>
+    <header-file src="src/ios/DeviceCrypto.h" />
+    <source-file src="src/ios/DeviceCrypto.m" />
+    <framework src="Security.framework" />
+  </platform>
+</plugin>

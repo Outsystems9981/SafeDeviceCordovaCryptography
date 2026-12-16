@@ -1,0 +1,11 @@
+{
+  "name": "cordova-plugin-device-crypto",
+  "version": "1.0.0",
+  "description": "Encrypts and decrypts text on the device with a key held in the Android Keystore / iOS Keychain. No network call, no key in the app code, no device PIN required.",
+  "cordova": {
+    "id": "cordova-plugin-device-crypto",
+    "platforms": ["android", "ios"]
+  },
+  "keywords": ["ecosystem:cordova", "cordova-android", "cordova-ios"],
+  "license": "MIT"
+}
